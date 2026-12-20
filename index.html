@@ -2,17 +2,17 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="8627e6360066">
+<meta name="build" content="5fd8e4780b65">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#4e1d12">
+<meta name="theme-color" content="#ef5350">
 <title>Mâm Ngũ Quả – Xếp Quả Không Trùng</title>
 <meta name="description" content="Game trí tuệ kiểu Sudoku bằng hình quả: xếp quả lên mâm sao cho mỗi hàng, mỗi cột và mỗi ô vuông nhỏ không có quả nào trùng nhau. Rèn suy luận loại trừ. Chơi bằng bàn tay qua camera hoặc chuột/chạm.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap&subset=vietnamese" rel="stylesheet">
 <style>
-  :root { --a:#ffd54f; --c1:#8d2a14; --c2:#5a160a; --bd:#2a0904; --pill:rgba(70,20,10,.85); }
+  :root { --a:#ffd54f; --c1:#d32f2f; --c2:#b71c1c; --bd:#5a0a0a; --pill:rgba(183,28,28,.88); }
   * { box-sizing:border-box; }
-  html, body { margin:0; height:100%; overflow:hidden; background:#4e1d12; color:#fff; font-family:"Baloo 2","Segoe UI", system-ui, -apple-system, Roboto, sans-serif; overscroll-behavior:none; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; }
+  html, body { margin:0; height:100%; overflow:hidden; background:#ef5350; color:#fff; font-family:"Baloo 2","Segoe UI", system-ui, -apple-system, Roboto, sans-serif; overscroll-behavior:none; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; }
   #game { position:fixed; inset:0; display:block; touch-action:none; }
   .hidden { display:none !important; }
   #hud { position:fixed; left:0; right:0; top:0; padding:max(8px, env(safe-area-inset-top)) 10px 8px; display:flex; justify-content:space-between; align-items:flex-start; gap:8px; pointer-events:none; z-index:2; }
@@ -673,7 +673,7 @@ const GAME = {
   start() { loadLevel(GAME.sel || 0); }, resize() { layout(); }, down, move() { }, up() { },
   update(dt) { if (!lv) return; if (banner) { banner.t += dt; if (banner.t > 2) banner = null; } if (flash) { flash.t += dt; if (flash.t > 1) flash = null; } for (const k in pop) { pop[k] -= dt; if (pop[k] <= 0) delete pop[k]; } for (const p of parts) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 420 * U * dt; p.life -= dt; } parts = parts.filter(p => p.life > 0); },
   draw(c, t) {
-    const g = c.createRadialGradient(W / 2, H * 0.4, 50, W / 2, H / 2, Math.max(W, H)); g.addColorStop(0, '#8d2a14'); g.addColorStop(1, '#3a0f07'); c.fillStyle = g; c.fillRect(0, 0, W, H); if (!lv) return;
+    const g = c.createRadialGradient(W / 2, H * 0.4, 50, W / 2, H / 2, Math.max(W, H)); g.addColorStop(0, '#ff8a65'); g.addColorStop(1, '#e53935'); c.fillStyle = g; c.fillRect(0, 0, W, H); if (!lv) return;
     c.globalAlpha = 0.1; c.fillStyle = '#ffd54f'; c.font = `${70 * U}px "Segoe UI Emoji", sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('🏮', W * 0.08, H * 0.25); c.fillText('🏮', W * 0.92, H * 0.25); c.globalAlpha = 1;
     const n = lv.n, R = n * S / 2, cx = OX + R, cy = OY + R;
     // mâm đồng
