@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="783b28d910b8">
+<meta name="build" content="e8e022e0f617">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#ef5350">
 <title>Mâm Ngũ Quả – Xếp Quả Không Trùng</title>
@@ -619,11 +619,11 @@ function boot() { if (!document.fullscreenEnabled) document.body.classList.add('
 'use strict';
 /* =====================================================================
    MÂM NGŨ QUẢ – Sudoku bằng hình quả: mỗi hàng, mỗi cột, mỗi ô vuông nhỏ
-   không có quả trùng nhau. 3x3 → 4x4 → 6x6. Không cần biết số.
+   không có quả trùng nhau. 3x3 → 4x4 → 5x5 → 6x6. Không cần biết số.
    ===================================================================== */
 const FR = [['🍌', 'chuối'], ['🍊', 'quýt'], ['🥥', 'dừa'], ['🍉', 'dưa hấu'], ['🍇', 'nho'], ['🍍', 'dứa']];
-const LEVELS = Array.from({ length: 24 }, (_, i) => { const n = i < 6 ? 3 : i < 20 ? 4 : 6; const blanks = n === 3 ? 3 + Math.floor(i / 2) : n === 4 ? (i < 14 ? 6 + Math.floor((i - 6) / 2) : 10 + Math.floor((i - 14) / 3)) : 14 + (i - 20) * 2; return { i, n, blanks, seed: 8807 + i * 271, bw: n === 4 ? 2 : n === 6 ? 3 : 0, bh: n === 4 ? 2 : n === 6 ? 2 : 0 }; });
-const ZONE = i => i < 6 ? 'Mâm 3 quả' : i < 14 ? 'Mâm 4 quả' : i < 20 ? 'Mâm 4 quả khó' : 'Mâm 6 quả';
+const LEVELS = Array.from({ length: 28 }, (_, i) => { const n = i < 6 ? 3 : i < 15 ? 4 : i < 20 ? 5 : 6, blanks = n === 3 ? 3 + Math.floor(i / 2) : n === 4 ? 6 + Math.floor((i - 6) * 0.65) : n === 5 ? 9 + Math.floor((i - 15) * 0.8) : 12 + Math.round((i - 20) * 1.15); return { i, n, blanks, seed: 8807 + i * 271, bw: n === 4 ? 2 : n === 6 ? 3 : 0, bh: n === 4 ? 2 : n === 6 ? 2 : 0 }; });
+const ZONE = i => i < 6 ? 'Mâm 3 quả' : i < 15 ? 'Mâm 4 quả' : i < 20 ? 'Mâm 5 quả' : 'Mâm 6 quả';
 let LV = 0, lv = null, Rn = null, sol = [], cur = [], given = [], sel = -1, miss = 0, won = false, startT = 0, banner = null, parts = [], flash = null, S = 50, OX = 0, OY = 0, PAL = [], land = true, pop = {};
 const prog = loadLS('mnq_prog', { stars: {}, best: {} });
 const unlocked = i => kitUnlocked(prog.stars, i);
@@ -639,6 +639,7 @@ function loadLevel(i) {
   cur = g.slice(); given = g.map(v => v >= 0); sel = -1; miss = 0; won = false; parts = []; flash = null; pop = {}; startT = performance.now(); banner = { text: `Mâm ${i + 1}`, t: 0 }; layout(); updHud();
   if (i === 0) toast('🍊 Mỗi hàng và mỗi cột phải có đủ các loại quả, không quả nào trùng. Chọn quả ở dưới rồi chạm vào ô trống!', 7000);
   if (i === 6) toast('🟨 Mâm 4 quả có thêm 4 ô vuông nhỏ (viền đậm): trong mỗi ô vuông nhỏ cũng không được trùng!', 6500);
+  if (i === 15) toast('🎉 Mâm 5 quả! Không có ô vuông nhỏ, chỉ cần mỗi hàng và mỗi cột đủ 5 quả khác nhau.', 6500);
   if (i === 20) toast('🎉 Mâm 6 quả! Mỗi ô chữ nhật nhỏ (2 hàng × 3 cột) cũng phải đủ 6 quả khác nhau.', 6500);
 }
 function place(i, v) {
